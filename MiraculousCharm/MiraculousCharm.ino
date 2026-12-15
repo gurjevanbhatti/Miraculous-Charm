@@ -1,75 +1,41 @@
-/*Using LVGL with Arduino requires some extra steps:
- *Be sure to read the docs here: https://docs.lvgl.io/master/get-started/platforms/arduino.html  */
+// MiraculousCharm.ino
+// Tap-to-switch charm for the Waveshare ESP32-S3-Touch-LCD-1.46.
+// Only the screen, touch and power button are used. The pictures and
+// tap-to-switch code live in BadgeGallery_UI.ino.
 
 #include "Display_SPD2010.h"
-#include "Audio_PCM5101.h"
-#include "RTC_PCF85063.h"
-#include "Gyro_QMI8658.h"
 #include "LVGL_Driver.h"
-#include "MIC_MSM.h"
 #include "PWR_Key.h"
-#include "SD_Card.h"
-#include "LVGL_Example.h"
-#include "BAT_Driver.h"
 
 void BadgeGallery_Create();
 
-void Driver_Loop(void *parameter)
+// Watches the PWR button (hold it to turn off when running on battery)
+void Power_Loop(void *parameter)
 {
-  Wireless_Test2();
-  while(1)
-  {
+  while (1) {
     PWR_Loop();
-    QMI8658_Loop();
-    PCF85063_Loop();
-    BAT_Get_Volts();
     vTaskDelay(pdMS_TO_TICKS(100));
   }
 }
-void Driver_Init()
-{
-  Flash_test();
-  PWR_Init();
-  BAT_Init();
-  I2C_Init();
-  TCA9554PWR_Init(0x00);   
-  Backlight_Init();
-  Set_Backlight(50);      //0~100 
-  PCF85063_Init();
-  QMI8658_Init(); 
-  
-}
+
 void setup()
 {
-  Driver_Init();
+  PWR_Init();               // keeps the board on when powered by battery
+  I2C_Init();
+  TCA9554PWR_Init(0x00);
+  Backlight_Init();
+  Set_Backlight(50);        // screen brightness 0-100
 
-  SD_Init();
-  Audio_Init();
-  MIC_Init();
-  LCD_Init();
+  LCD_Init();               // screen + touch
   Lvgl_Init();
 
-  BadgeGallery_Create();
-  // lv_demo_widgets();
-  // lv_demo_benchmark();
-  // lv_demo_keypad_encoder();
-  // lv_demo_music();
-  // lv_demo_printer();
-  // lv_demo_stress();
-  
-  xTaskCreatePinnedToCore(
-    Driver_Loop,     
-    "Other Driver task",   
-    2048,                
-    NULL,                 
-    3,                    
-    NULL,                
-    0                    
-  );
+  BadgeGallery_Create();    // show the first picture
+
+  xTaskCreatePinnedToCore(Power_Loop, "Power button", 2048, NULL, 3, NULL, 0);
 }
-void loop() {
+
+void loop()
+{
   Lvgl_Loop();
   vTaskDelay(pdMS_TO_TICKS(5));
-
 }
-

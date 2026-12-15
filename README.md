@@ -4,6 +4,13 @@ A round screen charm that shows your favourite design and **switches to the next
 
 Built on the **Waveshare ESP32-S3-Touch-LCD-1.46** (1.46" round 412×412 touchscreen).
 
+<p align="center">
+  <img src="images/IMG_8475.jpg" width="300" alt="The charm showing the ladybug design">
+  &nbsp;&nbsp;
+  <img src="images/IMG_8474.jpg" width="300" alt="The charm after a tap, showing the cat paw design">
+</p>
+<p align="center"><i>Tap the screen to switch designs 🐞 → 🐾</i></p>
+
 > This repo has all the **code**. The pictures are up to you: you convert your own images and drop them in (Step 6). That way it works with any designs you want.
 
 ---
@@ -38,16 +45,16 @@ Download **Arduino IDE 2** from [arduino.cc/en/software](https://www.arduino.cc/
 
 ---
 
-## 3️⃣ Get the two libraries from Waveshare
+## 3️⃣ Get the LVGL library from Waveshare
 
 1. Download Waveshare's example package for the **ESP32-S3-Touch-LCD-1.46** from their docs page: [docs.waveshare.com/ESP32-S3-Touch-LCD-1.46](https://docs.waveshare.com/ESP32-S3-Touch-LCD-1.46/Resources-And-Documents)
 2. Unzip it and open `example → Arduino-3.1.1 → libraries`
-3. Copy **`lvgl`** and **`ESP32-audioI2S-master`** into your Arduino **libraries** folder:
+3. Copy the **`lvgl`** folder into your Arduino **libraries** folder:
    - **Mac:** `Documents/Arduino/libraries`
    - **Windows:** `Documents\Arduino\libraries`
    - (Create the `libraries` folder if it doesn't exist)
 
-> ⚠️ Use these exact copies from Waveshare. Don't update them from Library Manager.
+> ⚠️ Use Waveshare's copy (LVGL 8.3). Don't update it from Library Manager. LVGL 9 won't work.
 
 ---
 
@@ -73,7 +80,7 @@ Plug the board in with USB-C, open **`MiraculousCharm/MiraculousCharm.ino`**, th
 | **Port** | the one that appeared when you plugged in (Mac: `/dev/cu.usbmodem…`, Windows: `COM…`) |
 | **USB CDC On Boot** | Enabled |
 | **Flash Size** | 16MB (128Mb) ← set this **before** the partition |
-| **Partition Scheme** | ESP SR 16M (3MB APP/7MB SPIFFS/2.9MB MODEL) |
+| **Partition Scheme** | 16M Flash (3MB APP/9.9MB FATFS) |
 | **PSRAM** | OPI PSRAM |
 
 > 💡 These settings can reset after changing the ESP32 version, so double-check them if something fails.
@@ -111,7 +118,7 @@ Click the **→ Upload** arrow at the top left.
 
 ![Upload button](images/upload-button.png)
 
-The **first upload takes 5–10 minutes** because it builds everything. After that it's quick. When it says **"Hard resetting…"**, it's done.
+The **first upload takes a few minutes** because it builds everything. After that it's quick. When it says **"Hard resetting…"**, it's done.
 
 **Tap the screen to switch designs!** 🐞
 
@@ -121,10 +128,9 @@ The **first upload takes 5–10 minutes** because it builds everything. After th
 
 | Error | Fix |
 |---|---|
-| `Audio.h: No such file or directory` / `lvgl.h: No such file` | The libraries aren't where Arduino looks. Redo Step 3 and check your **Sketchbook location** (Step 4) |
-| `too many initializers for 'const sr_cmd_t'` | Wrong ESP32 version. Go back to **3.1.1** (Step 2) |
-| `Sketch too big` / `text section exceeds available space` | Set **Flash Size 16MB** and the **ESP SR 16M** partition (Step 5). Still too big? Make your pictures smaller (220 px or less) |
-| `class ps_ptr<char> has no member named...` | The audio library got updated. Delete `ESP32-audioI2S-master` from your libraries and copy Waveshare's version back in (Step 3) |
+| `lvgl.h: No such file or directory` | The library isn't where Arduino looks. Redo Step 3 and check your **Sketchbook location** (Step 4) |
+| Lots of errors in `esp_lcd_spd2010.c` or `Display_SPD2010.cpp` | Wrong ESP32 version. Go back to **3.1.1** (Step 2) |
+| `Sketch too big` / `text section exceeds available space` | Set **Flash Size 16MB** and the **16M Flash (3MB APP…)** partition (Step 5). Still too big? Make your pictures smaller (220 px or less) |
 | `expected identifier... before '-' token` in a `.c` file | The picture's name has spaces or dashes. Rename the PNG (Step 6.4) and convert it again |
 | Upload stuck on `Connecting……` | Hold the **BOOT** button, tap **RESET** (or unplug and replug), then let go |
 | No port shows up | Try a different USB-C cable. It might be charge-only |
