@@ -67,18 +67,6 @@ The first time takes a few minutes. When it says **"Hard resetting…"**, you're
 
 ---
 
-## 😵 Something went wrong?
-
-| If you see… | Do this |
-|---|---|
-| `lvgl.h: No such file` | Redo **Step 4**, and make sure you restarted Arduino |
-| Lots of red errors | Check the ESP32 version is **3.1.1** (Step 3) |
-| `Sketch too big` | Check **Flash Size** and **Partition Scheme** (Step 6) |
-| Stuck on `Connecting……` | Hold the **BOOT** button on the board, tap **RESET**, then let go |
-| No `usbmodem` / `COM` port | Try a different USB-C cable |
-
----
-
 ## 🔋 Make it wireless
 
 Plug a **3.7V LiPo battery with an MX1.25 plug** into the back of the board. Make sure the **red wire goes to +**. Press **PWR** to turn it on and hold it to turn it off. Plugging in USB-C charges it.
