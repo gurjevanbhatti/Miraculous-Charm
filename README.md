@@ -1,3 +1,5 @@
+# Miraculous ✨ Ladybug & Cat Noir Charms
+
 A round screen charm that **switches designs every time you tap it**.
 
 <p align="center">
